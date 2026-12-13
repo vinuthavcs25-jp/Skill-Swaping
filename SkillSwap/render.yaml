@@ -1,0 +1,51 @@
+services:
+  # MySQL is a separate private service. Its persistent disk keeps data
+  # across deploys/restarts. This Render service requires a paid plan.
+  - type: pserv
+    name: skillswap-mysql
+    runtime: docker
+    plan: starter
+    region: singapore
+    dockerfilePath: ./Dockerfile.mysql
+    disk:
+      name: skillswap-mysql-data
+      mountPath: /var/lib/mysql
+      sizeGB: 10
+    envVars:
+      - key: MYSQL_DATABASE
+        value: skillswap
+      - key: MYSQL_USER
+        value: skillswapuser
+      - key: MYSQL_PASSWORD
+        generateValue: true
+      - key: MYSQL_ROOT_PASSWORD
+        generateValue: true
+
+  # Public Java/Spring Boot application.
+  - type: web
+    name: skillswap
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: DB_HOST
+        fromService:
+          type: pserv
+          name: skillswap-mysql
+          property: host
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_NAME
+        value: skillswap
+      - key: DB_USERNAME
+        fromService:
+          type: pserv
+          name: skillswap-mysql
+          envVarKey: MYSQL_USER
+      - key: DB_PASSWORD
+        fromService:
+          type: pserv
+          name: skillswap-mysql
+          envVarKey: MYSQL_PASSWORD

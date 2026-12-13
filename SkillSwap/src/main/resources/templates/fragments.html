@@ -1,0 +1,4 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><body>
+<nav th:fragment="nav" class="nav"><a class="brand" href="/">✦ Skill<span>Swap</span></a><div class="navlinks"><a href="/discover">Explore skills</a><a href="/dashboard">Dashboard</a><form th:action="@{/logout}" method="post"><button class="linkbtn" type="submit">Sign out</button></form></div></nav>
+<div th:fragment="alerts"><div class="alert success" th:if="${success}" th:text="${success}"></div><div class="alert error" th:if="${error}" th:text="${error}"></div></div>
+</body></html>
