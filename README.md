@@ -1,2 +1,0 @@
-# Skill-Swaping
-Skill Exchange
